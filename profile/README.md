@@ -6,7 +6,7 @@ Verification instruments for formal specifications. The repositories here are de
 |---|---|---|
 | [quint-audit](https://github.com/Mimosa-Grove/quint-audit) | a deterministic linter for [Quint](https://github.com/quint-co/quint) specifications. It decodes quint's parse IR, reports structural findings with spans, severities, suggestions and exit codes; runs at parse cost in CI | 0.1.0 |
 | [quint-checktrace](https://github.com/Mimosa-Grove/quint-checktrace) | a deterministic checker for [Quint](https://github.com/quint-co/quint) specifications. It compares a recorded trace with the spec, evaluates your named invariants with quint's own evaluator at every recorded state, and reports pass, fail or error per invariant. It writes a human report and a JSON record for CI. | 0.1.0 |
-| [itf-ocaml](https://github.com/Mimosa-Grove/itf-ocaml) | a library for reading and writing [ITF](https://apalache-mc.org/docs/adr/015adr-trace.html) traces in both directions. ITF is the JSON encoding of an execution trace that [Apalache](https://apalache-mc.org/) defines. The library carries its own JSON layer with byte offsets and duplicate-member detection, keeps every integer as decimal text, and refuses every shape the format forbids. It depends only on the OCaml standard library. | 0.1.0 |
+| [itf-ocaml](https://github.com/Mimosa-Grove/itf-ocaml) | a library for reading and writing [ITF](https://apalache-mc.org/docs/adr/015adr-trace.html) traces in both directions. ITF is the JSON encoding of an execution trace that [Apalache](https://apalache-mc.org/) defines. The library carries its own JSON layer with byte offsets and duplicate-member detection, keeps every integer as decimal text and refuses every shape the format forbids. It depends only on the OCaml standard library. | 0.1.0 |
 | [quint-corpus](https://github.com/Mimosa-Grove/quint-corpus) | the corpus of Quint specifications that the Quint instruments check against: 75 entries, 47 first-party, 18 third-party and 10 synthetic. Each entry carries a provenance row with its origin, licence, minimum Quint version and a SHA-256 digest of its bytes. The repository is data, not a tool, and it has no release scheme. | no release |
 
 <picture>
@@ -20,15 +20,15 @@ Every instrument states its contract and proves what it can.
 
 quint-audit's check semantics are written as Quint specs and bounded-model-checked. A mutant counts as killed only when two independent instruments fail it.
 
-Three JSON schemas pin quint-checktrace's checker contract. A regression suite of 134 specification files checks it. The gate also replays a 67-spec corpus of real Quint files, each with a recorded verdict. The gate prints a marker on every exit. A missing marker is a crashed gate, never a pass.
+Three JSON schemas pin quint-checktrace's checker contract. A regression suite of 134 synthetic specification files ships with quint-checktrace and checks that contract. The gate also replays the original 67 entries of the published [quint-corpus](https://github.com/Mimosa-Grove/quint-corpus) repository, each with a recorded verdict. The gate prints a marker on every exit. A missing marker is a crashed gate, never a pass.
 
 itf-ocaml states a precision boundary and keeps a closed deviation ledger. The 0.1.0 reader refuses every shape that the trace format forbids and every shape it cannot classify. Each accepted deviation has a ledger entry that states the behaviour, the evidence and the reason.
 
-Seven Quint specifications are normative and ship with the package. Continuous integration runs quint-audit and a bounded quint verify over all seven. The test suite prints one result line per cell. A runner that prints no cell output counts as failed.
+Seven Quint specifications are normative and ship with itf-ocaml. itf-ocaml's continuous integration runs quint-audit and a bounded quint verify over all seven. The test suite prints one result line per cell. A runner that prints no cell output counts as failed.
 
 quint-corpus makes a provenance table the authority for every entry: origin, licence, declared minimum Quint version and a SHA-256 digest of the bytes. A file whose digest does not match the table has changed. An entry with no row never received provenance. Its suite checks the group counts, the digest table and the parse gate of every entry at its declared minimum version. The 67 entries that declare Quint 0.33.1 parse and typecheck under 0.33.1. The eight entries written for 0.34.0 parse under 0.34.0, and 0.33.1 refuses them.
 
-The two checkers separate a finding from a could-not-run by exit code. An instrument that cannot run never passes a gate.
+quint-audit and quint-checktrace separate a finding from a could-not-run by exit code. An instrument that cannot run never passes a gate.
 
 ## CI
 
