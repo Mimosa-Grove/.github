@@ -10,8 +10,8 @@ Verification instruments for formal specifications. The repositories here are de
 | [quint-corpus](https://github.com/Mimosa-Grove/quint-corpus) | the corpus of Quint specifications that the Quint instruments check against: 75 entries, 47 first-party, 18 third-party and 10 synthetic. Each entry carries a provenance row with its origin, licence, minimum Quint version and a SHA-256 digest of its bytes. The repository is data, not a tool, and it has no release scheme. | no release |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mg-pipeline-dark.png">
-  <img src="assets/mg-pipeline-light.png" alt="Deterministic assurance for Quint - from spec to running code: quint-audit audits any .qnt file into findings; the ITF trace tools read a running system and record its execution as trace.itf.json; quint-checktrace checks the recorded trace against the spec, one verdict per invariant; both checkers separate findings from could-not-run by exit code.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mg-pipeline-dark-2.png">
+  <img src="assets/mg-pipeline-light-2.png" alt="Deterministic assurance for Quint - from spec to running code: quint-audit audits any .qnt file into findings; the ITF trace tools read a running system and record its execution as trace.itf.json; quint-checktrace checks the recorded trace against the spec, one verdict per invariant; both checkers separate findings from could-not-run by exit code.">
 </picture>
 
 ## Verification discipline
