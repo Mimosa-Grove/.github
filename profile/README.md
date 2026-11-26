@@ -30,6 +30,14 @@ quint-corpus makes a provenance table the authority for every entry: origin, lic
 
 quint-audit and quint-checktrace separate a finding from a could-not-run by exit code. An instrument that cannot run never passes a gate.
 
+## Related tools
+
+[quint-connect](https://github.com/quint-co/quint-connect) and [ocaml-quint-connect](https://gitlab.com/nomadic-labs/ai-harness/ocaml-quint-connect) check an implementation against a Quint model. Their checks replay model traces through your code with a driver or handler. ocaml-quint-connect can also validate your application's logs against the model. This is conformance testing. The check runs in your process and needs harness code.
+
+quint-checktrace works the other way around. It ingests a trace file that the system already produced. It checks that file against the spec. The verdict is one per invariant at every state. Nothing runs inside the checked system. Any program that can emit a trace file is checkable after the fact.
+
+The approaches share the ITF format. Each checker's output is valid input to the other. Mimosa Grove's ITF tooling records the trace. Either checker can consume that file. ocaml-quint-connect can save a conformance failure as an ITF file. quint-checktrace then re-checks it as a regression.
+
 ## CI
 
 The tool repositories run continuous integration on GitLab and GitHub Actions. quint-corpus is data. Its suite runs on demand.
