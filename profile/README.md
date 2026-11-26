@@ -11,7 +11,7 @@ Verification instruments for formal specifications. The repositories here are de
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/mg-pipeline-dark.png">
-  <img src="assets/mg-pipeline-light.png" alt="Deterministic assurance for Quint - from spec to running code: quint-audit audits any .qnt file into findings; quint-checktrace checks recorded traces against the spec, one verdict per invariant; ITF trace tools read and write the trace format in both directions; both checkers separate findings from could-not-run by exit code.">
+  <img src="assets/mg-pipeline-light.png" alt="Deterministic assurance for Quint - from spec to running code: quint-audit audits any .qnt file into findings; the ITF trace tools read a running system and record its execution as trace.itf.json; quint-checktrace checks the recorded trace against the spec, one verdict per invariant; both checkers separate findings from could-not-run by exit code.">
 </picture>
 
 ## Verification discipline
@@ -22,7 +22,7 @@ quint-audit's check semantics are written as Quint specs and bounded-model-check
 
 Three JSON schemas pin quint-checktrace's checker contract. A regression suite of 134 synthetic specification files ships with quint-checktrace and checks that contract. The gate also replays the original 67 entries of the published [quint-corpus](https://github.com/Mimosa-Grove/quint-corpus) repository, each with a recorded verdict. The gate prints a marker on every exit. A missing marker is a crashed gate, never a pass.
 
-itf-ocaml states a precision boundary and keeps a closed deviation ledger. The 0.1.0 reader refuses every shape that the trace format forbids and every shape it cannot classify. Each accepted deviation has a ledger entry that states the behaviour, the evidence and the reason.
+itf-ocaml states a precision boundary and keeps a closed deviation ledger. The 0.1.0 reader refuses every shape that the trace format forbids and every shape it cannot classify. Each accepted deviation has a ledger entry that states the behaviour, the evidence and the reason. The tools read a running system's execution and record it as the ITF file that quint-checktrace checks.
 
 Seven Quint specifications are normative and ship with itf-ocaml. itf-ocaml's continuous integration runs quint-audit and a bounded quint verify over all seven. The test suite prints one result line per cell. A runner that prints no cell output counts as failed.
 
