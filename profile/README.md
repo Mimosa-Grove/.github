@@ -32,7 +32,9 @@ quint-audit and quint-checktrace separate a finding from a could-not-run by exit
 
 ## Related tools
 
-[quint-connect](https://github.com/quint-co/quint-connect) and [ocaml-quint-connect](https://gitlab.com/nomadic-labs/ai-harness/ocaml-quint-connect) check an implementation against a Quint model. Their checks replay model traces through your code with a driver or handler. ocaml-quint-connect can also validate your application's logs against the model. This is conformance testing. The check runs in your process and needs harness code.
+[quint-connect](https://github.com/quint-co/quint-connect) and [ocaml-quint-connect](https://gitlab.com/nomadic-labs/ai-harness/ocaml-quint-connect) check your program against the model rather than recording what really happened. Their checks replay model traces through your code with a driver or handler. ocaml-quint-connect can also validate your application's logs against the model. This is conformance testing. The check runs in your process and needs harness code.
+
+That is a different question with a different answer. The check finds where your program disagrees with the design. It does not capture real user sessions.
 
 quint-checktrace works the other way around. It ingests a trace file that the system already produced. It checks that file against the spec. The verdict is one per invariant at every state. Nothing runs inside the checked system. Any program that can emit a trace file is checkable after the fact.
 
