@@ -5,13 +5,14 @@ Verification instruments for formal specifications. The repositories here are de
 | instrument | what | version |
 |---|---|---|
 | [quint-audit](https://github.com/Mimosa-Grove/quint-audit) | a deterministic linter for [Quint](https://github.com/quint-co/quint) specifications. It decodes quint's parse IR, reports structural findings with spans, severities, suggestions and exit codes; runs at parse cost in CI | 0.2.2 |
+| [qocq](https://github.com/Mimosa-Grove/qocq) | turns a [Quint](https://github.com/quint-co/quint) specification into a Gallina file. The Rocq kernel checks every proof. A proved fact holds for every run the specification allows. A statement the tool cannot prove lands in an obligations file, never in an admitted lemma. It covers a documented subset of Quint and refuses the rest by name. | 0.1.0 |
 | [quint-checktrace](https://github.com/Mimosa-Grove/quint-checktrace) | a deterministic checker for [Quint](https://github.com/quint-co/quint) specifications. It compares a recorded trace with the spec, evaluates your named invariants with quint's own evaluator at every recorded state, and reports pass, fail or error per invariant. It writes a human report and a JSON record for CI. | 0.2.5 |
 | [itf-ocaml](https://github.com/Mimosa-Grove/itf-ocaml) | a library for reading and writing [ITF](https://apalache-mc.org/docs/adr/015adr-trace.html) traces in both directions. ITF is the JSON encoding of an execution trace that [Apalache](https://apalache-mc.org/) defines. The library carries its own JSON layer with byte offsets and duplicate-member detection, keeps every integer as decimal text and refuses every shape the format forbids. It depends only on the OCaml standard library. | 0.1.0 |
 | [quint-corpus](https://github.com/Mimosa-Grove/quint-corpus) | the corpus of Quint specifications that the Quint instruments check against: 75 entries, 47 first-party, 18 third-party and 10 synthetic. Each entry carries a provenance row with its origin, licence, minimum Quint version and a SHA-256 digest of its bytes. The repository is data, not a tool, and it has no release scheme. | no release |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/mg-pipeline-dark-2.png">
-  <img src="assets/mg-pipeline-light-2.png" alt="Deterministic assurance for Quint - from spec to running code: quint-audit audits any .qnt file into findings; the ITF trace tools read a running system and record its execution as trace.itf.json; quint-checktrace checks the recorded trace against the spec, one verdict per invariant; both checkers separate findings from could-not-run by exit code.">
+  <img src="assets/mg-pipeline-light-2.png" alt="Deterministic assurance for Quint: audit a specification, prove facts from it, check a recorded trace, record a running system.">
 </picture>
 
 ## Verification discipline
